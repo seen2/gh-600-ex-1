@@ -9,7 +9,7 @@ tools:
 agents:
   - planner
   - designer
-  - code
+  - coder
 mcp-servers: null
 ---
 

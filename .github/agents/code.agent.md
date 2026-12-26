@@ -1,5 +1,5 @@
 ---
-name: code
+name: coder
 description: Implementation and verification agent for modular React/TypeScript features and GitHub Actions workflows.
 tools:
   - read

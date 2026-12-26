@@ -1,75 +1,49 @@
-# React + TypeScript + Vite
+# Portfolio & Agentic Workflow Automation (`gh-600-ex-1`)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modular, multi-page React + TypeScript + Vite portfolio application paired with GitHub Actions CI/CD automation and a complete agentic SDLC configuration under `.github/`.
 
-Currently, two official plugins are available:
+> Full architecture and `.github/` reference: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## 1. Local Development
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install
+npm run dev      # Start Vite dev server
+npm run lint     # Run ESLint
+npm run build    # Type-check (tsc -b) and build production bundle
+npm run preview  # Preview production build
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## 2. Application Overview (`src/`)
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- **`src/types/portfolio.ts`** — Shared TypeScript interfaces (`Project`, `ExperienceItem`, `SkillGroup`, `Capability`, `NavItem`).
+- **`src/data/portfolioData.ts`** — Centralized portfolio content.
+- **`src/router/`** — History API client-side router (`RouterProvider`, `useRouter`, `Link`).
+- **`src/components/`** — Layout (`Navbar`, `Footer`, `PageContainer`) and UI primitives (`Button`, `Badge`, `Card`, `SectionHeader`).
+- **`src/features/`** — Modular feature directories (`home`, `projects`, `about`, `contact`).
+- **`src/pages/`** — Top-level pages (`HomePage`, `ProjectsPage`, `AboutPage`, `ContactPage`, `NotFoundPage`).
 
-```
+---
+
+## 3. GitHub Actions Automation (`.github/workflows/`)
+
+| Workflow | File | Trigger | Purpose |
+| --- | --- | --- | --- |
+| `testing_workflow` | `.github/workflows/test-validation-workflow.yml` | `push` / `pull_request` on `main` | Runs `npm ci`, `npm run lint`, and `npm run build`. |
+| `Deploy Portfolio Application` | `.github/workflows/main-workflow.yml` | `workflow_run` (`testing_workflow` completed) | Builds `dist/` and uploads `portfolio-dist` when `testing_workflow` succeeds. |
+| `Complete Agentic Workflow` | `.github/workflows/ci-agent-flow.yml` | `issues` (`opened`, `reopened`, `labeled`) | Validates `lint` + `build` and writes a summary to `$GITHUB_STEP_SUMMARY`. |
+
+---
+
+## 4. `.github/` Agentic Configuration
+
+- **`agents/`** — `orchestrator.agent.md`, `planner.agent.md`, `designer.agent.md`, `code.agent.md`
+- **`instructions/`** & **`copilot-instructions.md`** — Global and path-scoped (`frontend`, `workflows`) rules
+- **`hooks/`** — `hooks.json` with `pre-tool-guard.sh`, `post-tool-audit.sh`, and `error/` logs
+- **`prompts/`** — `add-feature.prompt.md`, `review-pr.prompt.md`, `debug-workflow.prompt.md`
+- **`skills/`** — `agentic-workflows/SKILL.md` and `portfolio-feature-scaffold/SKILL.md`
+- **`mcp.json`** — `github-agentic-workflows` local MCP server configuration

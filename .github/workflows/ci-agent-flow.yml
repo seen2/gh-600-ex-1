@@ -1,0 +1,43 @@
+name: Complete Agentic Workflow
+
+on:
+  issues:
+    types: [opened, reopened, labeled]
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.issue.number }}
+  cancel-in-progress: true
+
+jobs:
+  e2e_deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install Deps
+        run: npm ci
+
+      - name: Validate App (Lint & Build)
+        run: |
+          npm run lint
+          npm run build
+
+      - name: Record Agentic Flow Summary
+        run: |
+          {
+            echo "## Agentic Workflow Triggered"
+            echo "- **Issue:** #${{ github.event.issue.number }} (${{ github.event.issue.title }})"
+            echo "- **Action:** ${{ github.event.action }}"
+            echo "- **Validation:** Lint and production build passed."
+          } >> "$GITHUB_STEP_SUMMARY"

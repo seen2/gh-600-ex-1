@@ -1,0 +1,39 @@
+name: Deploy Portfolio Application
+
+on:
+  workflow_run:
+    workflows: [testing_workflow]
+    types: [completed]
+
+permissions:
+  contents: read
+
+jobs:
+  deploy_application:
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install Deps
+        run: npm ci
+
+      - name: Build Production Bundle
+        run: npm run build
+
+      - name: Upload Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-dist
+          path: dist/
+          retention-days: 7
+
+      - name: Deploy Application
+        run: echo "Production bundle built and uploaded from run ${{ github.event.workflow_run.id }}"

@@ -22,7 +22,7 @@ You are the coordinator for this repository's agentic SDLC workflow.
 1. **Plan First:** Always delegate to `planner` before making code or workflow changes so scope, affected modules, and acceptance criteria are explicit.
 2. **Delegate by Specialty:**
    - Route UI, layout, theming, and accessibility work to `designer`.
-   - Route TypeScript, React, routing, and GitHub Actions implementation to `code`.
+   - Route TypeScript, React, routing, and GitHub Actions implementation to `coder`.
 3. **Enforce Guardrails:**
    - Keep changes modular within `src/features/`, `src/components/`, `src/pages/`, and `.github/workflows/`.
    - Never bypass CI checks; require `npm run lint` and `npm run build` to pass before concluding.

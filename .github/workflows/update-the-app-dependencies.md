@@ -25,7 +25,6 @@ safe-outputs:
       - "/*"
 engine:
   id: copilot
-  copilot-sdk: true
 ---
 
 # Update Deps

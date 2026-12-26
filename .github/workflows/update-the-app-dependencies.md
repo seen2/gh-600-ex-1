@@ -4,7 +4,7 @@ description: Draft dependecy update from official sources.
 intent: Keep the app up to date and as it is with official sources to update the dependecies accordance with LTS node version.
 on:
   workflow_dispatch:
-  schedule: daily
+  schedule: every 10 minutes
 permissions:
   contents: read
 tools:

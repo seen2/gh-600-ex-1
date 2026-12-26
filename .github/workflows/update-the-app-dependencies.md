@@ -23,10 +23,8 @@ safe-outputs:
     fallback-as-issue: false
     allowed-files:
       - "/*"
-model-routing: false
 engine:
   id: copilot
-  model: gpt-6-luna
 ---
 
 # Update Deps

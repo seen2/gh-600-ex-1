@@ -13,7 +13,7 @@ tools:
 network:
   allowed:
     - nodejs.org
-    - www.typescriptlang.org
+    - typescriptlang.org
     - react.dev
     - vite.dev
 safe-outputs:
@@ -23,6 +23,7 @@ safe-outputs:
     fallback-as-issue: false
     allowed-files:
       - "/*"
+model-routing: false
 engine:
   id: copilot
 ---

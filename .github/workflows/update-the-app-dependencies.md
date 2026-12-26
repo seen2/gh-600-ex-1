@@ -25,7 +25,6 @@ safe-outputs:
       - "/*"
 engine:
   id: copilot
-  model: gpt-6-luna
 ---
 
 # Update Deps

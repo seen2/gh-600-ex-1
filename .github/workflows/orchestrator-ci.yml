@@ -1,0 +1,56 @@
+name: Run Orchestrator Agent
+on:
+  workflow_dispatch:
+    inputs:
+      taskfile:
+        description: "Path to the task file (e.g., task.md)"
+        required: true
+        type: string
+  push:
+    branches:
+      - "feat/**"
+      - "task/**"
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: read
+
+jobs:
+  run-orchestrator:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install GitHub Copilot CLI
+        run: npm install -g @github/copilot
+
+      - name: Make executor script executable
+        run: chmod +x .github/executor/run-orchestrator.sh
+
+      - name: Run Orchestrator Executor
+        env:
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TASK_FILE: ${{ github.event.inputs.taskfile || 'task.md' }}
+          AGENT_NAME: orchestrator
+          AGENT_FILE: .github/agents/orchestrator.agent.md
+          BASE_BRANCH: main
+        run: ./.github/executor/run-orchestrator.sh
+
+      - name: Upload Orchestrator logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: orchestrator-logs-${{ github.run_id }}
+          path: logs/orchestrator-*.log
+          retention-days: 14
